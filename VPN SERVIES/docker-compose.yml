@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  vpn-web:
+    build: .
+    container_name: vpn-service-portal
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./vpn_service.db:/app/vpn_service.db
+      - ./app/configs:/app/app/configs
+    environment:
+      - DATABASE_URL=sqlite:///./vpn_service.db
+    restart: unless-stopped
+    networks:
+      - vpn-network
+
+networks:
+  vpn-network:
+    driver: bridge
